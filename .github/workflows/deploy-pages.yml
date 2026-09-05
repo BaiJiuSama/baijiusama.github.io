@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Build
         run: npm run build
 
@@ -38,6 +41,8 @@ jobs:
           test -f dist/index.html
           grep -Eq 'src="\./assets/[^" ]+\.js"' dist/index.html
           grep -Eq 'href="\./assets/[^" ]+\.css"' dist/index.html
+          echo "Generated entrypoint:"
+          grep -oE 'src="\./assets/[^" ]+\.js"' dist/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
