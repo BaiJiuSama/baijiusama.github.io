@@ -1,0 +1,73 @@
+.header {
+    min-height: 50px;
+    padding: 5px 20%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    backdrop-filter: blur(10px);
+
+    background: rgba(0 0 0 / 0);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+
+    span {
+        width: 30px;
+        height: 30px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: var(--border-radius-px-normal);
+
+        font-weight: 700;
+
+        font-family: 'Noto Sans', 'Noto Sans Fallback', serif;
+        /*background: var(--item-bg-color);*/
+        color: var(--header-first-name-color);
+    }
+
+    div {
+        color: var(--header-text-color);
+
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+
+        button, a {
+            background: rgba(0 0 0 / 0);
+            color: var(--header-text-color);
+
+            border: none;
+
+            display: flex;
+            align-items: center;
+
+            font-size: 14px;
+            font-weight: 380;
+
+            transition: 200ms;
+
+            svg {
+                width: 16px;
+            }
+
+            &:hover {
+                cursor: pointer;
+                color: var(--header-text-color-hover);
+                transition: 200ms;
+            }
+
+            &:active {
+                color: var(--header-text-color-active);
+                transition: 200ms;
+            }
+        }
+    }
+}

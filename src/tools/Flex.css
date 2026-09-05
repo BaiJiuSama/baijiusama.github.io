@@ -1,0 +1,15 @@
+.flex-display {
+    display: flex;
+}
+
+.flex-align-center {
+    align-items: center;
+}
+
+.flex-align-self-end {
+    align-self: flex-end;
+}
+
+.flex-align-self-start {
+    align-self: flex-start;
+}

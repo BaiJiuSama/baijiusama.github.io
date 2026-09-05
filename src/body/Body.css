@@ -1,0 +1,65 @@
+.body {
+    --sidebar-width: 300px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    /* 双栏布局：左侧固定侧边栏，右侧自适应填满。列/行的 minmax(0, 1fr) 让右栏与行高可收缩到 0：
+       既防内容撑破宽度，又保证行高恒等于容器高度，使右栏内容可独立滚动。 */
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+
+    flex: 1 1 auto;
+    align-self: stretch;
+
+    background: var(--color);
+    color: var(--text-color);
+
+    overflow: hidden;
+}
+
+.body-sidebar {
+    min-width: 0;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    z-index: 1;
+}
+
+.body-main {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+}
+
+.body-content {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    width: 100% ;
+
+    padding: 10px 20%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    /* 只有右栏滚动，避免页头和左栏随内容移动。 */
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* 隐藏滚动条但保留滚动能力（按浏览器分别处理）。 */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* WebKit/Blink 隐藏滚动条 */
+.body-content::-webkit-scrollbar {
+    display: none;
+}
